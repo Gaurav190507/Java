@@ -7,48 +7,48 @@ public class Insurance_Calculator {
         
         String bt = sc.nextLine().trim();
 
-        double amount = sc.nextDouble();
+        float amount = sc.nextFloat();
 
         int previousClaims = sc.nextInt();
 
-        double premiumRate = 0.0;
-        double processingCharge = 0.0;
-        double discountRate = 0.0;
+        double premium = 0.0;
+        double Charge = 0.0;
+        double discount_rate = 0.0;
 
         if (bt.equalsIgnoreCase("Domestic")) {
 
             if (amount < 100000) {
-                premiumRate = 0.003;   
+                premium = 0.003;   
             } else {
-                premiumRate = 0.0025;  
+                premium = 0.0025;  
             }
 
-            processingCharge = 50;
+            Charge = 50;
 
             if (previousClaims == 0) {
-                discountRate = 0.10;   
+                discount_rate = 0.10;   
             }
 
         }
         else if (bt.equalsIgnoreCase("Commercial")) {
 
             if (amount < 250000) {
-                premiumRate = 0.005;   
+                premium = 0.005;   
             } else {
-                premiumRate = 0.0075;  
+                premium = 0.0075;  
             }
 
-            processingCharge = 80;
+            Charge = 80;
 
             if (previousClaims == 0) {
-                discountRate = 0.15;   
+                discount_rate = 0.15;   
             }
         }
 
-        double basePremium = amount * premiumRate;
-        double totalBeforeDiscount = basePremium + processingCharge;
-        double discount = totalBeforeDiscount * discountRate;
-        double finalPremium = totalBeforeDiscount - discount;
+        double basePremium = amount * premium;
+        double Before_discount = basePremium + Charge;
+        double discount = Before_discount * discount_rate;
+        double finalPremium = Before_discount - discount;
 
         System.out.printf("%.2f", finalPremium);
 
